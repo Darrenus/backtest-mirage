@@ -1,0 +1,36 @@
+:root {
+  --ga-surface: #121a30; --ga-sky: #0b1020; --ga-ink: #e8ecf7; --ga-accent: #5aa9ff;
+  --ga-ground: #121a30; --ga-on-accent: #0b1020; --ga-night: #05070f; --ga-success: #7ee0a8;
+  color: var(--ga-ink); background: var(--ga-sky);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+}
+body { margin: 0; height: 100dvh; overflow: hidden; }
+#world, #stage, #hotspots, #bubbles { position: fixed; inset: 0; }
+#hotspots, #bubbles { pointer-events: none; }
+.hotspot { position: absolute; pointer-events: auto; background: transparent; border: 0; border-radius: 10px; cursor: pointer; }
+.hotspot:focus-visible { outline: 2px dashed var(--ga-accent); outline-offset: 2px; }
+.bubble { position: absolute; width: max-content; background: #f5f1e6; color: #1b1b1b; border: 0;
+  border-radius: 14px; padding: 10px 14px; line-height: 1.35; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+.bubble::before { content: ""; position: absolute; left: -10px; top: 18px; border: 6px solid transparent; border-right: 10px solid #f5f1e6; border-left: 0; }
+.band { position: fixed; inset-inline: 0; display: flex; align-items: center; padding: 8px 20px; pointer-events: none; }
+.band.top { top: 0; justify-content: flex-end; font-size: 14px; background: transparent; border: 0; color: #8a96b5; }
+.band.bottom { bottom: 0; justify-content: flex-end; gap: 8px; }
+.band.bottom:has([data-ga-history-container]:not([hidden])) { justify-content: space-between; }
+.band button { pointer-events: auto; }
+.ga-button { color: var(--ga-ink); background: #24304f; border: 1px solid #3a4566; border-radius: 8px; padding: 6px 12px; font: inherit; min-height: 44px; min-width: 44px; cursor: pointer; }
+#ceremony { position: fixed; left: 50%; top: 40%; transform: translate(-50%, -50%) scale(0); font-size: clamp(22px, 5vw, 48px); font-weight: 800;
+  pointer-events: none; background: #ffb347; color: #111; border: 0; border-radius: 12px; padding: 10px 22px; opacity: 0; }
+#ceremony.go { animation: stamp 1400ms ease-out both; }
+@keyframes stamp { 0% { transform: translate(-50%,-50%) scale(1.5) rotate(-6deg); opacity: 0; } 20% { transform: translate(-50%,-50%) scale(1) rotate(-3deg); opacity: 1; } 80% { opacity: 1; } 100% { transform: translate(-50%,-50%) scale(1) rotate(-3deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #ceremony.go { animation-duration: 1ms; } }
+
+/* Run flow chrome lives in the reserved strip under the desk. */
+.band.bottom { height: calc(60 * min(100vw / 1600, 100dvh / 960)); padding: 4px 170px 4px 20px; box-sizing: border-box; }
+[data-ga-history-container] { width: auto !important; max-height: 100% !important; overflow: hidden !important; display: flex; align-items: center; gap: 12px;
+  padding: 2px 10px !important; font-size: 12px; background: transparent !important; border: 0 !important; color: #8a96b5 !important; }
+[data-ga-history-container] [data-ga-history] { display: flex; gap: 12px; margin: 0 !important; }
+[data-ga-history-container] [data-ga-history] li { flex-wrap: nowrap !important; }
+[data-ga-history-container] [data-ga-history] li:nth-child(n+4) { display: none; }
+[data-ga-history-container] [data-ga-history] li[data-outcome="won"] .rh-outcome { color: #7ee0a8; }
+[data-ga-history-container] [data-ga-history] li[data-outcome="lost"] .rh-outcome { color: #ff6b6b; }
+[data-ga-flow-controls] > button { top: auto !important; bottom: 6px !important; inset-inline-end: 12px !important; }

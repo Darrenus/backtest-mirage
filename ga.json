@@ -1,0 +1,173 @@
+{
+  "id": "backtest-mirage",
+  "title": "Backtest Mirage",
+  "tagline": "Tune a backtest, raise money on it, then survive a year of live trading.",
+  "knowledgeGoal": "Recognise how look-ahead bias, survivorship bias, ignored trading costs and overfitting inflate a backtest, and why live results fall short of it.",
+  "genre": "turn-based strategy tuning",
+  "minutes": 5,
+  "entry": "game/index.html",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "playtest": {
+    "episodes": 12,
+    "randomEpisodes": 40,
+    "idleEpisodes": 6,
+    "maxSteps": 600,
+    "minWinSteps": 6,
+    "rollouts": 4,
+    "rolloutDepth": 24
+  },
+  "version": "0.1.0",
+  "i18n": {
+    "locales": [
+      "zh-CN",
+      "en"
+    ],
+    "default": "zh-CN",
+    "dir": "game/i18n"
+  },
+  "baselines": {
+    "informed": "agents/informed.mjs"
+  },
+  "env": {
+    "version": 1,
+    "observationSpace": {
+      "type": "object",
+      "required": [
+        "lb",
+        "top",
+        "freq",
+        "research",
+        "phase"
+      ],
+      "properties": {
+        "lb": {
+          "type": "integer",
+          "minimum": 5
+        },
+        "top": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "freq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lookahead": {
+          "type": "boolean"
+        },
+        "survivors": {
+          "type": "boolean"
+        },
+        "costs": {
+          "type": "boolean"
+        },
+        "holdout": {
+          "type": "boolean"
+        },
+        "filters": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "boolean"
+          }
+        },
+        "research": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "target": {
+          "type": "integer"
+        },
+        "backtestSharpe": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "validSharpe": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "fresh": {
+          "type": "boolean"
+        },
+        "capital": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "phase": {
+          "type": "string"
+        },
+        "quarter": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        }
+      }
+    },
+    "actionSpace": {
+      "cycle-lb": {},
+      "cycle-top": {},
+      "cycle-freq": {},
+      "toggle-lookahead": {},
+      "toggle-survivors": {},
+      "toggle-costs": {},
+      "toggle-holdout": {},
+      "toggle-filter-0": {},
+      "toggle-filter-1": {},
+      "toggle-filter-2": {},
+      "backtest": {},
+      "autotune": {},
+      "launch": {},
+      "next-quarter": {},
+      "hint": {}
+    },
+    "tasks": {
+      "splits": {
+        "train": {
+          "from": 100000,
+          "to": 199999
+        },
+        "heldout": {
+          "from": 400000,
+          "to": 499999
+        },
+        "showcase": {
+          "from": 600000,
+          "to": 699999
+        }
+      },
+      "difficulties": [
+        1,
+        2,
+        3
+      ],
+      "defaultDifficulty": 1
+    },
+    "capabilities": [
+      {
+        "id": "honest-backtesting",
+        "description": "Configure a backtest that does not overstate live performance, raise capital on it and deliver the promised return out of sample.",
+        "eval": {
+          "split": "heldout",
+          "difficulties": [
+            1,
+            2,
+            3
+          ],
+          "metrics": [
+            "success",
+            "score"
+          ]
+        },
+        "leakCheck": "Vary the seed so the future year differs while the configuration space stays fixed."
+      }
+    ]
+  },
+  "domain": "quantitative finance / backtesting"
+}

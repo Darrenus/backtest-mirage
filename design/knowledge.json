@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "goal": "Recognise how look-ahead bias, survivorship bias, ignored trading costs and overfitting inflate a backtest, and why live results fall short of it.",
+  "learner": "Retail investors and programmers starting quantitative trading",
+  "rules": [
+    {
+      "id": "lookahead",
+      "family": "look-ahead bias",
+      "claim": "Using information not available at decision time (today's close to trade today) inflates backtest returns; live trading cannot do it.",
+      "source": "Bailey, Borwein, López de Prado & Zhu (2014), 'Pseudo-Mathematics and Financial Charlatanism', Notices of the AMS"
+    },
+    {
+      "id": "survivors",
+      "family": "survivorship bias",
+      "claim": "Testing only on stocks that still exist today drops the ones that collapsed and overstates returns.",
+      "source": "Elton, Gruber & Blake (1996), 'Survivorship Bias and Mutual Fund Performance', Review of Financial Studies"
+    },
+    {
+      "id": "costs",
+      "family": "transaction costs",
+      "claim": "Fees and slippage scale with turnover; fast rebalancing can erase a gross edge.",
+      "source": "Novy-Marx & Velikov (2016), 'A Taxonomy of Anomalies and Their Trading Costs', Review of Financial Studies"
+    },
+    {
+      "id": "overfit",
+      "family": "backtest overfitting",
+      "claim": "Trying many configurations on one history selects noise; in-sample Sharpe overstates out-of-sample Sharpe, and holdout validation exposes it.",
+      "source": "Bailey & López de Prado (2014), 'The Deflated Sharpe Ratio', Journal of Portfolio Management"
+    },
+    {
+      "id": "momentum",
+      "family": "time-series momentum",
+      "claim": "Persistent drifts make medium-horizon momentum informative, while very short lookbacks mostly capture noise.",
+      "source": "Jegadeesh & Titman (1993), 'Returns to Buying Winners and Selling Losers', Journal of Finance"
+    }
+  ]
+}

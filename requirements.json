@@ -1,0 +1,102 @@
+{
+ "version": 1,
+ "frozen": true,
+ "userWords": "开个任务吧，就做量化概念小游戏\n[options chosen] 概念：回测陷阱（未来函数、幸存者偏差、过拟合、交易成本）；知识藏在规则里，不要做成问答题；要能玩、能截图发帖。",
+ "requirements": [
+  {
+   "id": "R1",
+   "text": "A playable quant-concept game the player can finish and retry.",
+   "source": "user",
+   "quote": "就做量化概念小游戏",
+   "check": {
+    "kind": "state",
+    "seed": 4,
+    "script": [
+     "toggle-lookahead",
+     "toggle-survivors",
+     "toggle-costs",
+     "cycle-lb",
+     "cycle-lb",
+     "cycle-lb",
+     "cycle-top",
+     "cycle-top",
+     "cycle-freq",
+     "cycle-freq",
+     "backtest",
+     "launch",
+     "next-quarter",
+     "next-quarter",
+     "next-quarter",
+     "next-quarter"
+    ],
+    "expect": "st === 'won'"
+   }
+  },
+  {
+   "id": "R2",
+   "text": "Look-ahead bias inflates the backtest but not live results.",
+   "source": "domain",
+   "assumed": true,
+   "check": {
+    "kind": "state",
+    "seed": 4,
+    "script": [
+     "backtest",
+     "launch"
+    ],
+    "expect": "s.gap.lookahead > 1"
+   }
+  },
+  {
+   "id": "R3",
+   "text": "An inflated backtest raises more money but breaks the investor's promise clause and loses.",
+   "source": "domain",
+   "assumed": true,
+   "check": {
+    "kind": "state",
+    "seed": 4,
+    "script": [
+     "backtest",
+     "launch",
+     "next-quarter",
+     "next-quarter",
+     "next-quarter",
+     "next-quarter"
+    ],
+    "expect": "st === 'lost' && s.kept === false && s.capital === 3000"
+   }
+  },
+  {
+   "id": "R4",
+   "text": "Trading costs are always paid live; ignoring them in the backtest shows up in the gap breakdown.",
+   "source": "domain",
+   "assumed": true,
+   "check": {
+    "kind": "state",
+    "seed": 4,
+    "script": [
+     "toggle-lookahead",
+     "backtest",
+     "launch"
+    ],
+    "expect": "s.gap.costs > 0"
+   }
+  },
+  {
+   "id": "R5",
+   "text": "Holdout validation reports separate train and validation Sharpe ratios.",
+   "source": "domain",
+   "assumed": true,
+   "check": {
+    "kind": "state",
+    "seed": 4,
+    "script": [
+     "toggle-holdout",
+     "backtest"
+    ],
+    "expect": "typeof s.bt.valid === 'number' && typeof s.bt.train === 'number'"
+   }
+  }
+ ],
+ "learningClaim": "Players see that a beautiful backtest built with look-ahead, survivorship, free trading or heavy tuning does not survive live trading."
+}

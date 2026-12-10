@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-i18n="title">回测幻境</title>
+<meta name="claude:search" content="A browser strategy game about backtest traps in quantitative trading. Players tune a momentum strategy, run backtests, raise money from an investor based on the backtest, then watch a simulated live year reveal look-ahead bias, survivorship bias, trading costs and overfitting. Dark trading-terminal look with equity charts and toggle switches.">
+<link rel="stylesheet" href="graybox.css" data-ga-graybox>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<p data-ga-goal data-i18n="goal" hidden></p>
+<div id="world" data-ga-art-stage>
+  <canvas id="stage" data-ga-world></canvas>
+  <div id="hotspots"></div>
+  <div id="bubbles" data-ga-feedback></div>
+</div>
+<header id="hud" class="ga-hud band top" data-ga-hud></header>
+<footer class="band bottom">
+  <section data-ga-history-container hidden></section>
+  <div id="hud-actions"></div>
+  <button class="ga-button" id="pause" type="button"></button>
+</footer>
+<div class="ga-toast" id="ceremony" aria-live="polite"></div>
+<script src="ga-kernel.js"></script>
+<script src="rules.js"></script>
+<script src="i18n.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
